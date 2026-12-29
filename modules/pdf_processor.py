@@ -9,7 +9,6 @@ def extract_text_from_pdf(pdf_path):
         if text:
             extracted_text += text + "\n"
     return extracted_text
-print("Success")
 
 
 
