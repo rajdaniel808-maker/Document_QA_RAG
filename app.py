@@ -1,37 +1,20 @@
 from modules.pdf_processor import extract_text_from_pdf
 from modules.text_chunker import split_text_into_chunks
 from modules.embeddings import generate_embeddings
-from pypdf import PdfReader
+from modules.vector_store import create_vector_store, search_vector_store
+import streamlit as st
 
-#PDF Path
-path = "data/DAA U1.pdf"
+st.set_page_config(
+    page_title="Document Q&A Assistant",
+    page_icon="📄",
+    layout="centered"
+)
 
-extracted_text = extract_text_from_pdf(path)
+# Application title
+st.title("📄 Document Q&A Assistant")
 
-#print("Extracted Text:",extracted_text)
+st.write("Upload a PDF document and ask questions about its content.")
 
-#Get PDF Information
-reader = PdfReader(path)
 
-#Extracted Text and Key Details about the pdf
-print("PDF Processing Successful!")
-print("Total Pages:",len(reader.pages))
-print("Total Characters:",len(extracted_text))
-
-print("\n Extracted Text")
-print(extracted_text[:10])
-
-#Chunks:Dividing the Text into Smaller Sections
-chunks = split_text_into_chunks(extracted_text)
-
-embeddings = generate_embeddings(chunks)
-
-print("Number of Chunks:",len(chunks))
-
-print("Embeddings Shape:",embeddings.shape)
-
-print("First Embedding:",embeddings[0])
-for i, chunk in enumerate(chunks[:2]):
-    print(f"\nChunk{i+1}")
-    print(chunk)
-
+# PDF upload section
+st.subheader("Upload Document")
